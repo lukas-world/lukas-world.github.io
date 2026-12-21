@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Luka's World</title>
+<meta name="description" content="Luka Stupar, video producent i grafički dizajner iz Beograda. Spotovi, visuali i sadržaj za društvene mreže.">
+<meta name="theme-color" content="#0d0f12">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+
+  /* Layout concept: left-aligned editorial portfolio. Logo bar, a hero with the headline beside a showreel slot, then a grid of typographic "posters" (artist + title set large) that link out to Vimeo. */
+  :root {
+    --bg: #0d0f12;
+    --surface: #14171b;
+    --line: #262a30;
+    --fg: #eceef0;
+    --muted: #9ba2ad;
+    --accent: #f2c94c;
+    --on-accent: #0d0f12;
+    --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .wrap { max-width: 1120px; margin-inline: auto; }
+
+  /* top bar */
+  .bar {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px 24px;
+    padding-block: 20px;
+  }
+  .bar img { display: block; height: 46px; width: auto; }
+  .bar nav { display: flex; gap: 20px; flex-wrap: wrap; }
+  .bar nav a {
+    font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.08em;
+    text-transform: uppercase; text-decoration: none; color: var(--muted);
+    padding-block: 6px;
+  }
+  .bar nav a:hover { color: var(--accent); }
+
+  /* hero */
+  .hero {
+    display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 40px; align-items: center;
+    padding-block: 56px 72px;
+    border-bottom: 1px solid var(--line);
+  }
+  .eyebrow {
+    font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent); margin: 0 0 18px;
+  }
+  h1 {
+    font-family: var(--display); font-weight: 800; font-stretch: 125%;
+    font-size: clamp(2.3rem, 6.4vw, 4.4rem); line-height: 1.02;
+    letter-spacing: -0.01em; text-transform: uppercase; text-wrap: balance;
+    margin: 0 0 22px;
+  }
+  .lead { max-width: 46ch; color: var(--muted); font-size: 1.05rem; margin: 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 0.82rem; letter-spacing: 0.08em;
+    text-transform: uppercase; text-decoration: none;
+    padding: 13px 20px; border: 1px solid var(--line); color: var(--fg);
+    border-radius: 3px;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 500; }
+  .btn.primary:hover { background: var(--fg); border-color: var(--fg); color: var(--on-accent); }
+
+  .reel {
+    aspect-ratio: 16 / 9; max-width: 100%;
+    border: 1px dashed #3a4048; border-radius: 4px;
+    background: radial-gradient(110% 90% at 0% 100%, rgba(242, 201, 76, 0.08), transparent 60%), var(--surface);
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 20px;
+  }
+  .reel .label { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .reel strong {
+    font-family: var(--display); font-stretch: 125%; font-weight: 800; text-transform: uppercase;
+    font-size: clamp(1.2rem, 3.4vw, 1.9rem); line-height: 1.1; text-wrap: balance;
+  }
+  .reel span.sub { display: block; color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
+
+  /* sections */
+  section { padding-block: 72px; border-bottom: 1px solid var(--line); }
+  h2 {
+    font-family: var(--display); font-stretch: 125%; font-weight: 800; text-transform: uppercase;
+    font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.05; margin: 0 0 28px;
+  }
+
+  /* filters */
+  .filters { display: flex; flex-wrap: wrap; gap: 0 22px; border-bottom: 1px solid var(--line); margin: 0 0 36px; }
+  .filters button {
+    font: inherit; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase;
+    background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; border-radius: 0;
+    color: var(--muted); padding: 12px 0; cursor: pointer;
+  }
+  .filters button:hover { color: var(--fg); }
+  .filters button[aria-pressed="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* project grid */
+  .grid {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 36px 24px;
+  }
+  .grid > li { min-width: 0; }
+  .card { display: flex; flex-direction: column; gap: 14px; text-decoration: none; height: 100%; }
+  .tile {
+    aspect-ratio: 16 / 9; max-width: 100%;
+    position: relative; overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--line); border-radius: 4px;
+    transition: border-color 0.2s ease;
+  }
+  .tile img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+  .card:hover .tile, .card:focus-visible .tile { border-color: var(--accent); }
+  .card:hover .tile img, .card:focus-visible .tile img { transform: scale(1.03); }
+  .tag {
+    position: absolute; left: 10px; top: 10px;
+    font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--fg); background: rgba(13, 15, 18, 0.78); padding: 5px 9px; border-radius: 2px;
+  }
+  .play {
+    position: absolute; right: 12px; bottom: 12px;
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(13, 15, 18, 0.78); border: 1px solid var(--accent); color: var(--accent);
+    display: grid; place-items: center; transition: background 0.2s ease, color 0.2s ease;
+  }
+  .play svg { width: 14px; height: 14px; margin-left: 2px; }
+  .card:hover .play, .card:focus-visible .play { background: var(--accent); color: var(--on-accent); }
+  .artist { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0 0 4px; }
+  .title {
+    font-family: var(--display); font-stretch: 125%; font-weight: 800; text-transform: uppercase;
+    font-size: 1.2rem; line-height: 1.12; margin: 0; overflow-wrap: anywhere; text-wrap: balance;
+  }
+  .desc { color: var(--muted); font-size: 0.95rem; margin: 0; flex: 1; }
+  .go { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg); }
+  .card:hover .go, .card:focus-visible .go { color: var(--accent); }
+
+  .back {
+    display: inline-block; margin: 0 0 28px;
+    font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+    text-decoration: none; color: var(--muted);
+  }
+  .back:hover { color: var(--accent); }
+  .more { margin: 36px 0 0; }
+  .bar nav a[aria-current] { color: var(--accent); }
+  #radovi { padding-top: 40px; }
+
+  .bar { scroll-margin-top: env(safe-area-inset-top, 0px); }
+  section[id] { scroll-margin-top: 12px; }
+
+  /* about */
+  .about { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 40px; align-items: start; }
+  .portrait {
+    display: block; width: 200px; height: 200px; border-radius: 50%; object-fit: cover;
+    outline: 2px solid var(--accent); outline-offset: 5px;
+  }
+  .about p {
+    max-width: 62ch; margin: 0 0 18px; font-size: 1.05rem;
+    text-align: justify; hyphens: auto; -webkit-hyphens: auto; text-wrap: pretty;
+  }
+  .about p:last-child { margin-bottom: 0; }
+  dl.facts { margin: 48px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; }
+  dl.facts div { border-top: 1px solid var(--line); padding-top: 12px; }
+  dl.facts dt { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 4px; }
+  dl.facts dd { margin: 0; }
+
+  /* contact */
+  .contact p { max-width: 52ch; color: var(--muted); font-size: 1.05rem; margin: 0 0 26px; }
+
+  footer {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    padding-block: 32px 40px; font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.06em; color: var(--muted);
+  }
+  footer .up { color: var(--fg); text-decoration: none; text-transform: uppercase; }
+  footer .up:hover { color: var(--accent); }
+  .totop {
+    position: fixed; z-index: 20;
+    right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    width: 46px; height: 46px; border-radius: 50%;
+    background: rgba(13, 15, 18, 0.9); border: 1px solid var(--accent); color: var(--accent);
+    display: grid; place-items: center; text-decoration: none;
+  }
+  .totop:hover { background: var(--accent); color: var(--on-accent); }
+  .totop svg { width: 16px; height: 16px; }
+
+  @media (max-width: 800px) {
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block: 40px 56px; }
+    .about { gap: 28px; }
+    .portrait { width: 160px; height: 160px; }
+    section { padding-block: 56px; }
+  }
+  @media (max-width: 560px) {
+    .about { display: flow-root; }
+    .portrait { float: left; width: 108px; height: 108px; margin: 0 18px 8px 6px; outline-offset: 4px; }
+    .about p { font-size: 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <a href="#vrh" aria-label="Luka's World, početak"><img src="logo.png" alt="Luka's World" width="114" height="46"></a>
+    <nav aria-label="Glavni meni">
+      <a href="#radovi">Radovi</a>
+      <a href="#o-meni">O meni</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </header>
+
+  <main id="vrh">
+    <div id="view-home">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Video producent i grafički dizajner · Beograd</p>
+        <h1>Video i grafika sa idejom.</h1>
+        <p class="lead">Spotovi, visuali, lyrics video i sadržaj za društvene mreže. Svaki projekat počinjem od ideje, a ritam i slika dolaze posle.</p>
+      </div>
+      <div class="reel" role="img" aria-label="Mesto za showreel, uskoro">
+        <span class="label">Showreel</span>
+        <div>
+          <strong>Kratak prikaz procesa rada</strong>
+          <span class="sub">Stiže uskoro.</span>
+        </div>
+      </div>
+    </div>
+
+    <section id="izdvojeno">
+      <h2>Izdvojeni radovi</h2>
+      <ul class="grid" id="featured"></ul>
+      <p class="more"><a class="btn primary" id="all-link" href="#radovi">Svi radovi →</a></p>
+    </section>
+
+
+
+    <section id="o-meni">
+      <h2>O meni</h2>
+      <div class="about">
+        <img class="portrait" src="img/luka.jpg" alt="Luka Stupar" width="300" height="300">
+        <div>
+          <p lang="sr">Zovem se Luka Stupar i iz Beograda sam. Video montažu sam otkrio kroz rep muziku kojom sam se ranije aktivno bavio. Tada sam shvatio da neke ideje mogu da izrazim samo slikom, pa sam počeo da ih pretvaram u video.</p>
+          <p lang="sr">Posle pauze sam odlučio da znanje nadogradim i da se ovim bavim ozbiljnije. Radio sam spotove i grafiku, a svaki projekat počinjem od ideje.</p>
+        </div>
+      </div>
+      <dl class="facts">
+        <div><dt>Radim</dt><dd>Spotove, visuale, lyrics video, sadržaj za društvene mreže</dd></div>
+        <div><dt>Programi</dt><dd>Premiere Pro, After Effects, Photoshop, Illustrator</dd></div>
+        <div><dt>Grad</dt><dd>Beograd</dd></div>
+      </dl>
+    </section>
+
+    <section id="kontakt" class="contact">
+      <h2>Kontakt</h2>
+      <p>Imaš ideju za spot ili video? Piši mi na Instagramu.</p>
+      <a class="btn primary" href="https://www.instagram.com/lukasworld83/" target="_blank" rel="noopener">@lukasworld83 ↗</a>
+    </section>
+    </div>
+
+    <div id="view-radovi" hidden>
+    <section id="radovi">
+      <a class="back" href="#vrh">← Početna</a>
+      <h2>Radovi</h2>
+      <div class="filters" role="group" aria-label="Filter radova">
+        <button type="button" data-filter="all" aria-pressed="true">Svi</button>
+        <button type="button" data-filter="spot" aria-pressed="false">Spotovi i visuali</button>
+        <button type="button" data-filter="drustvene" aria-pressed="false">Društvene mreže</button>
+      </div>
+
+      <ul class="grid" id="grid">
+        <li data-cat="spot" data-featured>
+          <a class="card" href="https://vimeo.com/772573722" target="_blank" rel="noopener">
+            <div class="tile">
+              <img src="img/rep-sa-periferije.jpg" alt="Kadar iz videa Rep sa periferije" width="960" height="540" loading="lazy">
+              <span class="tag">Visual</span><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 0.5v13l12-6.5z" fill="currentColor"/></svg></span>
+            </div>
+            <div>
+              <p class="artist">Švaba</p>
+              <p class="title">Rep sa periferije</p>
+            </div>
+            <p class="desc">Moj prvi pravi visual i jedan od mojih najdražih radova.</p>
+            <span class="go">Gledaj na Vimeu ↗</span>
+          </a>
+        </li>
+        <li data-cat="spot">
+          <a class="card" href="https://vimeo.com/775574514" target="_blank" rel="noopener">
+            <div class="tile">
+              <img src="img/napadamo-titulu.jpg" alt="Kadar iz videa Napadamo titulu" width="960" height="540" loading="lazy">
+              <span class="tag">Spot</span><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 0.5v13l12-6.5z" fill="currentColor"/></svg></span>
+            </div>
+            <div>
+              <p class="artist">Stupi</p>
+              <p class="title">Napadamo titulu</p>
+            </div>
+            <p class="desc">Moja pesma. Jedan kadar snimljen u sumrak, u kome se vide samo moja silueta i pokreti, uz žuti lyrics koji prati tekst. Video prati energiju pesme.</p>
+            <span class="go">Gledaj na Vimeu ↗</span>
+          </a>
+        </li>
+        <li data-cat="spot">
+          <a class="card" href="https://vimeo.com/778543371" target="_blank" rel="noopener">
+            <div class="tile">
+              <img src="img/ril-rep.jpg" alt="Kadar iz videa Ril rep" width="960" height="540" loading="lazy">
+              <span class="tag">Lyrics video</span><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 0.5v13l12-6.5z" fill="currentColor"/></svg></span>
+            </div>
+            <div>
+              <p class="artist">Puza</p>
+              <p class="title">Ril rep</p>
+            </div>
+            <p class="desc">Pozadina starog televizora, a u njegovom ekranu se pojavljuje tekst, uz stikere koji se brzo smenjuju, od Air Max patika do novčanica dinara.</p>
+            <span class="go">Gledaj na Vimeu ↗</span>
+          </a>
+        </li>
+        <li data-cat="spot" data-featured>
+          <a class="card" href="https://vimeo.com/772544341" target="_blank" rel="noopener">
+            <div class="tile">
+              <img src="img/volim.jpg" alt="Kadar iz videa Volim" width="960" height="540" loading="lazy">
+              <span class="tag">Spot</span><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 0.5v13l12-6.5z" fill="currentColor"/></svg></span>
+            </div>
+            <div>
+              <p class="artist">Stupi</p>
+              <p class="title">Volim</p>
+            </div>
+            <p class="desc">Moja pesma. Jedan glavni kadar i sporedne scene sa interneta dočaravaju atmosferu pesme.</p>
+            <span class="go">Gledaj na Vimeu ↗</span>
+          </a>
+        </li>
+        <li data-cat="spot">
+          <a class="card" href="https://vimeo.com/775575530" target="_blank" rel="noopener">
+            <div class="tile">
+              <img src="img/severojug.jpg" alt="Kadar iz videa Severojug" width="960" height="540" loading="lazy">
+              <span class="tag">Visual</span><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 0.5v13l12-6.5z" fill="currentColor"/></svg></span>
+            </div>
+            <div>
+              <p class="artist">Bulzi x Volk</p>
+              <p class="title">Severojug</p>
+            </div>
+            <p class="desc">Visual sastavljen od snimaka sa interneta koji zajedno pričaju jednu priču. Ovakav format je jedno vreme bio aktuelan na domaćoj rep sceni.</p>
+            <span class="go">Gledaj na Vimeu ↗</span>
+          </a>
+        </li>
+        <li data-cat="spot">
+          <a class="card" href="https://vimeo.com/775871799" target="_blank" rel="noopener">
+            <div class="tile">
+              <img src="img/zurim.jpg" alt="Kadar iz videa Žurim" width="960" height="540" loading="lazy">
+              <span class="tag">Visual</span><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 0.5v13l12-6.5z" fill="currentColor"/></svg></span>
+            </div>
+            <div>
+              <p class="artist">Volk x Kmica Tica</p>
+              <p class="title">Žurim</p>
+            </div>
+            <p class="desc">Još jedan visual u kome brzina smene kadrova prati ritam i dešavanja u pesmi, pa slika i zvuk čine usklađenu celinu.</p>
+            <span class="go">Gledaj na Vimeu ↗</span>
+          </a>
+        </li>
+        <li data-cat="spot">
+          <a class="card" href="https://vimeo.com/775923931" target="_blank" rel="noopener">
+            <div class="tile">
+              <img src="img/hajduk.jpg" alt="Kadar iz videa Hajduk" width="960" height="540" loading="lazy">
+              <span class="tag">Spot</span><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 0.5v13l12-6.5z" fill="currentColor"/></svg></span>
+            </div>
+            <div>
+              <p class="artist">Smiks</p>
+              <p class="title">Hajduk</p>
+            </div>
+            <p class="desc">Montaža spota na osnovu postojećih kadrova.</p>
+            <span class="go">Gledaj na Vimeu ↗</span>
+          </a>
+        </li>
+        <li data-cat="drustvene" data-featured>
+          <a class="card" href="https://vimeo.com/1198787566" target="_blank" rel="noopener">
+            <div class="tile">
+              <img src="img/dexter.jpg" alt="Kadar iz videa Dexter Morning Routine" width="960" height="540" loading="lazy">
+              <span class="tag">Društvene mreže</span><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 0.5v13l12-6.5z" fill="currentColor"/></svg></span>
+            </div>
+            <div>
+              <p class="artist">Luka Stupar</p>
+              <p class="title">Dexter Morning Routine</p>
+            </div>
+            <p class="desc">Spoj jedne od mojih omiljenih serija i jutarnje rutine: priprema doručka i spremanje za trčanje.</p>
+            <span class="go">Gledaj na Vimeu ↗</span>
+          </a>
+        </li>
+        <li data-cat="drustvene">
+          <a class="card" href="https://vimeo.com/1198790052" target="_blank" rel="noopener">
+            <div class="tile">
+              <img src="img/asics.jpg" alt="Kadar iz videa ASICS Frontrunner Ambassador Application" width="960" height="540" loading="lazy">
+              <span class="tag">Društvene mreže</span><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 0.5v13l12-6.5z" fill="currentColor"/></svg></span>
+            </div>
+            <div>
+              <p class="artist">Luka Stupar</p>
+              <p class="title">ASICS Frontrunner Ambassador Application</p>
+            </div>
+            <p class="desc">Trideset sekundi u kojima sam sažeo svoje misli i proces treniranja, uz snimke i slike sa trka.</p>
+            <span class="go">Gledaj na Vimeu ↗</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    </div>
+  </main>
+
+  <footer><span>© 2026 Luka Stupar · Beograd</span><a class="up" href="#vrh">↑ Na vrh</a></footer>
+</div>
+<a class="totop" id="totop" href="#vrh" aria-label="Na vrh stranice" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3 7.5L8 2.5l5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+
+<script>
+  (function () {
+    var grid = document.getElementById('grid');
+    var items = Array.prototype.slice.call(grid.children);
+
+    // izdvojeni radovi na početnoj: kopije kartica sa oznakom data-featured
+    var feat = document.getElementById('featured');
+    items.forEach(function (li) {
+      if (li.hasAttribute('data-featured')) {
+        var c = li.cloneNode(true);
+        c.removeAttribute('data-featured');
+        feat.appendChild(c);
+      }
+    });
+    document.getElementById('all-link').textContent = 'Svi radovi (' + items.length + ') →';
+
+    // filteri
+    var buttons = document.querySelectorAll('.filters button');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var f = btn.getAttribute('data-filter');
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        items.forEach(function (li) {
+          li.hidden = !(f === 'all' || li.getAttribute('data-cat') === f);
+        });
+      });
+    });
+
+    var home = document.getElementById('view-home');
+    var works = document.getElementById('view-radovi');
+    var navWorks = document.querySelector('.bar nav a[href="#radovi"]');
+    var header = document.querySelector('.bar');
+    var totop = document.getElementById('totop');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var current = null;
+    var lastId = null;
+    var ignoreHash = null;
+    var cancelAnim = false;
+
+    function idFromHash() {
+      try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ''; }
+    }
+
+    // trenutni skok, bez animacije
+    function jump(el) {
+      try { el.scrollIntoView({ block: 'start', behavior: 'instant' }); }
+      catch (e) { el.scrollIntoView(true); }
+    }
+
+    // blagi skrol do sekcije; ako se prozor ne pomeri, odmah skoči
+    ['touchstart', 'wheel', 'keydown'].forEach(function (ev) {
+      window.addEventListener(ev, function () { cancelAnim = true; }, { passive: true });
+    });
+    function animateTo(el) {
+      var off = el === header ? 0 : 12;
+      var startY = window.pageYOffset;
+      var dist = Math.max(0, el.getBoundingClientRect().top + startY - off) - startY;
+      if (reduce || Math.abs(dist) < 4) { jump(el); return; }
+      var dur = Math.min(950, Math.max(450, Math.abs(dist) * 0.3));
+      var t0 = null;
+      cancelAnim = false;
+      function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+      function step(ts) {
+        if (cancelAnim) return;
+        if (t0 === null) t0 = ts;
+        var p = Math.min(1, (ts - t0) / dur);
+        window.scrollTo(0, startY + dist * ease(p));
+        if (p > 0.1 && Math.abs(window.pageYOffset - startY) < 1) { jump(el); return; }
+        if (p < 1) { window.requestAnimationFrame(step); } else { jump(el); }
+      }
+      window.requestAnimationFrame(step);
+    }
+
+    function show(id) {
+      var showWorks = id === 'radovi';
+      var view = showWorks ? 'radovi' : 'home';
+      var prev = current;
+      current = view;
+      lastId = id;
+      home.hidden = showWorks;
+      works.hidden = !showWorks;
+      navWorks.toggleAttribute('aria-current', showWorks);
+      var target = (!showWorks && id && id !== 'vrh') ? document.getElementById(id) : null;
+      var el = target || header;
+      if (prev === view) { animateTo(el); return; }
+      if (prev !== null && target) {
+        jump(header);
+        window.requestAnimationFrame(function () { animateTo(target); });
+        return;
+      }
+      window.requestAnimationFrame(function () { jump(el); });
+      setTimeout(function () { if (lastId === id) jump(el); }, 150);
+      setTimeout(function () { if (lastId === id) jump(el); }, 600);
+    }
+
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      var id = a.getAttribute('href').slice(1);
+      if (!id) return;
+      e.preventDefault();
+      var newView = id === 'radovi' ? 'radovi' : 'home';
+      if (newView !== current) {
+        // adresa se menja samo pri prelazu između početne i radova (za dugme nazad)
+        ignoreHash = newView === 'radovi' ? 'radovi' : 'vrh';
+        try { location.hash = ignoreHash; } catch (err) { ignoreHash = null; }
+      }
+      show(id);
+    });
+
+    window.addEventListener('hashchange', function () {
+      var id = idFromHash();
+      if (ignoreHash !== null && id === ignoreHash) { ignoreHash = null; return; }
+      if (id !== lastId) show(id);
+    });
+
+    // plutajuće dugme "na vrh" pojavi se kad zaglavlje izađe iz vidokruga
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        totop.hidden = entries[0].isIntersecting;
+      }).observe(header);
+    }
+
+    show(idFromHash());
+  })();
+</script>
+</body>
+</html>
