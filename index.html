@@ -95,6 +95,7 @@
   }
   .btn:hover { border-color: var(--accent); color: var(--accent); }
   .btn .ig { flex: none; display: block; }
+  .btn-lg { gap: 12px; font-size: 1rem; padding: 18px 30px; border-radius: 4px; }
   .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 500; }
   .btn.primary:hover { background: var(--fg); border-color: var(--fg); color: var(--on-accent); }
 
@@ -234,20 +235,17 @@
 
   /* video player */
   .player {
-    position: fixed; inset: 0; z-index: 70; display: grid; place-items: center;
+    position: fixed; inset: 0; z-index: 70; display: grid; place-items: start center; overflow-y: auto;
     padding: calc(60px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(20px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
     background: rgba(13, 15, 18, 0.99);
   }
-  .pl-box { width: 100%; display: grid; justify-items: center; gap: 14px; min-width: 0; }
+  .pl-box { width: 100%; display: grid; justify-items: center; align-content: start; gap: 14px; min-width: 0; }
   .pl-frame {
-    width: min(100%, 1100px, calc((100vh - 170px) * 16 / 9)); width: min(100%, 1100px, calc((100dvh - 170px) * 16 / 9));
-    aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--line); border-radius: 4px; overflow: hidden;
+    width: min(100%, 1100px); aspect-ratio: 16 / 9; /* zamena dok JS ne izračuna celobrojne mere */
+    background: #000; border-radius: 4px; overflow: hidden; color-scheme: light;
   }
-  .player.vertical .pl-frame {
-    width: min(100%, 420px, calc((100vh - 170px) * 9 / 16)); width: min(100%, 420px, calc((100dvh - 170px) * 9 / 16));
-    aspect-ratio: 9 / 16;
-  }
-  .pl-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+  .player.vertical .pl-frame { width: min(100%, 420px); aspect-ratio: 9 / 16; }
+  .pl-frame iframe { display: block; width: 100%; height: 100%; border: 0; background: #000; color-scheme: light; }
   .pl-meta { width: 100%; max-width: 1100px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; }
   .player.vertical .pl-meta { max-width: 420px; }
   .pl-title { font-family: var(--display); font-stretch: 125%; font-weight: 800; text-transform: uppercase; font-size: 1rem; line-height: 1.2; margin: 0; min-width: 0; overflow-wrap: anywhere; }
@@ -361,7 +359,7 @@
     <section id="kontakt" class="contact">
       <h2>Kontakt</h2>
       <p>Imaš ideju za spot ili video? Piši mi na Instagramu.</p>
-      <a class="btn primary" href="https://www.instagram.com/lukasworld83/" target="_blank" rel="noopener"><svg class="ig" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></svg><span>@lukasworld83</span></a>
+      <a class="btn primary btn-lg" href="https://www.instagram.com/lukasworld83/" target="_blank" rel="noopener"><svg class="ig" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></svg><span>@lukasworld83</span></a>
     </section>
     </div>
 
@@ -509,8 +507,8 @@
         <h3 class="gfx-title">Usput.rs, logo i vizuelni identitet</h3>
         <p class="gfx-lead">Logo, ikona i primeri primene na telefonu i vizit karti. Projekat nije zaživeo, ali dobro pokazuje kako pristupam dizajnu identiteta.</p>
         <ul class="shots">
-        <li><button type="button" class="shot" data-src="img/usput-ikona.jpg" data-alt="Ikona za Usput.rs: figura koja vuče kofer"><img src="img/usput-ikona.jpg" width="614" height="614" alt="Ikona za Usput.rs: figura koja vuče kofer" loading="lazy"></button></li>
-        <li><button type="button" class="shot" data-src="img/usput-logo.jpg" data-alt="Logo Usput.rs sa ikonom i oznakom .rs"><img src="img/usput-logo.jpg" width="1074" height="1074" alt="Logo Usput.rs sa ikonom i oznakom .rs" loading="lazy"></button></li>
+        <li><button type="button" class="shot" data-src="img/usput-ikona.jpg" data-alt="Ikona za Usput.rs: figura koja vuče kofer"><img src="img/usput-ikona.jpg" width="1080" height="1080" alt="Ikona za Usput.rs: figura koja vuče kofer" loading="lazy"></button></li>
+        <li><button type="button" class="shot" data-src="img/usput-logo.jpg" data-alt="Logo Usput.rs sa ikonom i oznakom .rs"><img src="img/usput-logo.jpg" width="1080" height="1080" alt="Logo Usput.rs sa ikonom i oznakom .rs" loading="lazy"></button></li>
         <li><button type="button" class="shot" data-src="img/usput-mobilna.jpg" data-alt="Ikona Usput.rs na ekranu telefona"><img src="img/usput-mobilna.jpg" width="1200" height="1200" alt="Ikona Usput.rs na ekranu telefona" loading="lazy"></button></li>
         <li><button type="button" class="shot" data-src="img/usput-vizit-karta.jpg" data-alt="Vizit karta sa logom Usput.rs"><img src="img/usput-vizit-karta.jpg" width="1400" height="1400" alt="Vizit karta sa logom Usput.rs" loading="lazy"></button></li>
         </ul>
@@ -645,6 +643,30 @@
     var plTitle = document.getElementById('pl-title');
     var plExt = document.getElementById('pl-ext');
     var plOpener = null;
+    function sizePlayer() {
+      if (pl.hidden) return;
+      var vertical = pl.classList.contains('vertical');
+      var box = pl.querySelector('.pl-box').clientWidth;
+      var maxH = Math.max(160, window.innerHeight - 170);
+      var w, hh;
+      if (vertical) {
+        w = Math.min(box, 420, Math.floor(maxH * 9 / 16));
+      } else {
+        w = Math.min(box, 1100, Math.floor(maxH * 16 / 9));
+      }
+      if ((box - w) % 2) w -= 1;                 // ista parnost kao kontejner, pa je levi rub celobrojan
+      hh = vertical ? Math.round(w * 16 / 9) : Math.round(w * 9 / 16);
+      plFrame.style.width = w + 'px';
+      plFrame.style.height = hh + 'px';
+      plFrame.style.aspectRatio = 'auto';
+      // vertikalni razmak računamo sami, da gornji rub bude na celom pikselu
+      var cs = getComputedStyle(pl);
+      var avail = pl.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      var meta = pl.querySelector('.pl-meta').offsetHeight + 14;
+      pl.querySelector('.pl-box').style.marginTop = Math.max(0, Math.floor((avail - hh - meta) / 2)) + 'px';
+    }
+    window.addEventListener('resize', sizePlayer);
+    window.addEventListener('orientationchange', sizePlayer);
     function closePlayer() {
       pl.hidden = true;
       plFrame.innerHTML = '';          // uklanjanje iframe-a zaustavlja video
@@ -669,6 +691,7 @@
       pl.classList.toggle('vertical', card.getAttribute('data-format') === 'vertical');
       plOpener = card;
       pl.hidden = false;
+      sizePlayer();
       document.documentElement.style.overflow = 'hidden';
       pl.querySelector('.pl-close').focus();
       return true;
