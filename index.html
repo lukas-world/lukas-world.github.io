@@ -94,6 +94,7 @@
     border-radius: 3px;
   }
   .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn .ig { flex: none; display: block; }
   .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 500; }
   .btn.primary:hover { background: var(--fg); border-color: var(--fg); color: var(--on-accent); }
 
@@ -133,8 +134,8 @@
     list-style: none; margin: 0; padding: 0;
     display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 36px 24px;
   }
-  .grid > li { min-width: 0; }
-  .card { display: flex; flex-direction: column; gap: 14px; text-decoration: none; height: 100%; }
+  .grid > li { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  .card { display: flex; flex-direction: column; gap: 14px; text-decoration: none; flex: 1; }
   .tile {
     aspect-ratio: 16 / 9; max-width: 100%;
     position: relative; overflow: hidden;
@@ -164,8 +165,8 @@
     font-size: 1.2rem; line-height: 1.12; margin: 0; overflow-wrap: anywhere; text-wrap: balance;
   }
   .desc { color: var(--muted); font-size: 0.95rem; margin: 0; flex: 1; }
-  .go { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg); }
-  .card:hover .go, .card:focus-visible .go { color: var(--accent); }
+  .go { align-self: flex-start; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg); text-decoration: none; padding-block: 4px; }
+  .go:hover, .go:focus-visible { color: var(--accent); }
 
   .back {
     display: inline-block; margin: 0 0 28px;
@@ -198,16 +199,61 @@
   .shot img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
   @media (min-width: 700px) { .shots { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .lightbox {
-    position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; cursor: zoom-out;
-    padding: calc(60px + env(safe-area-inset-top, 0px)) 16px calc(24px + env(safe-area-inset-bottom, 0px));
-    background: rgba(13, 15, 18, 0.96);
+    position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; touch-action: pan-y;
+    padding: calc(64px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(28px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+    background: rgba(13, 15, 18, 0.985);
   }
-  .lightbox img { display: block; max-width: 100%; max-height: calc(100vh - 110px); max-height: calc(100dvh - 110px); object-fit: contain; border-radius: 4px; }
-  .lb-close {
-    position: absolute; top: calc(10px + env(safe-area-inset-top, 0px)); right: 14px;
-    width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line);
-    background: transparent; color: var(--fg); font-size: 1.1rem; cursor: pointer;
+  .lightbox img {
+    display: block; max-width: min(100%, var(--nw, 100%)); max-height: calc(100vh - 120px); max-height: calc(100dvh - 120px);
+    object-fit: contain; border-radius: 4px; background: #fff; user-select: none; -webkit-user-select: none;
+    animation: lb-in 0.28s ease both;
   }
+  .lightbox img.from-left { animation-name: lb-in-left; }
+  .lightbox img.from-right { animation-name: lb-in-right; }
+  @keyframes lb-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes lb-in-left { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+  @keyframes lb-in-right { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+  .lb-btn {
+    position: absolute; width: 46px; height: 46px; border-radius: 50%;
+    border: 1px solid var(--line); background: rgba(13, 15, 18, 0.7); color: var(--fg); cursor: pointer;
+    display: grid; place-items: center; padding: 0; z-index: 2;
+  }
+  .lb-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .lb-btn svg { width: 18px; height: 18px; }
+  .lb-close { top: calc(10px + env(safe-area-inset-top, 0px)); right: max(14px, env(safe-area-inset-right, 0px)); font-size: 1.05rem; }
+  .lb-prev, .lb-next { top: 50%; margin-top: -23px; }
+  .lb-prev { left: max(10px, env(safe-area-inset-left, 0px)); }
+  .lb-next { right: max(10px, env(safe-area-inset-right, 0px)); }
+  .lb-count {
+    position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); top: calc(22px + env(safe-area-inset-top, 0px));
+    font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.1em; color: var(--muted);
+  }
+  .lb-hint { position: absolute; left: 0; right: 0; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); text-align: center; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+  @media (hover: hover) { .lb-hint { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .lightbox img { animation: none; } }
+
+  /* video player */
+  .player {
+    position: fixed; inset: 0; z-index: 70; display: grid; place-items: center;
+    padding: calc(60px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(20px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+    background: rgba(13, 15, 18, 0.99);
+  }
+  .pl-box { width: 100%; display: grid; justify-items: center; gap: 14px; min-width: 0; }
+  .pl-frame {
+    width: min(100%, 1100px, calc((100vh - 170px) * 16 / 9)); width: min(100%, 1100px, calc((100dvh - 170px) * 16 / 9));
+    aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--line); border-radius: 4px; overflow: hidden;
+  }
+  .player.vertical .pl-frame {
+    width: min(100%, 420px, calc((100vh - 170px) * 9 / 16)); width: min(100%, 420px, calc((100dvh - 170px) * 9 / 16));
+    aspect-ratio: 9 / 16;
+  }
+  .pl-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+  .pl-meta { width: 100%; max-width: 1100px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; }
+  .player.vertical .pl-meta { max-width: 420px; }
+  .pl-title { font-family: var(--display); font-stretch: 125%; font-weight: 800; text-transform: uppercase; font-size: 1rem; line-height: 1.2; margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  .pl-title small { display: block; font-family: var(--mono); font-stretch: 100%; font-weight: 400; font-size: 0.74rem; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 3px; }
+  .pl-ext { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); text-decoration: none; white-space: nowrap; }
+  .pl-ext:hover { color: var(--accent); }
 
   /* about */
   .about { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 40px; align-items: start; }
@@ -315,7 +361,7 @@
     <section id="kontakt" class="contact">
       <h2>Kontakt</h2>
       <p>Imaš ideju za spot ili video? Piši mi na Instagramu.</p>
-      <a class="btn primary" href="https://www.instagram.com/lukasworld83/" target="_blank" rel="noopener">@lukasworld83 ↗</a>
+      <a class="btn primary" href="https://www.instagram.com/lukasworld83/" target="_blank" rel="noopener"><svg class="ig" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></svg><span>@lukasworld83</span></a>
     </section>
     </div>
 
@@ -342,8 +388,8 @@
               <p class="title">Rep sa periferije</p>
             </div>
             <p class="desc">Moj prvi pravi visual i mesto odakle je sve počelo. Jedan od mojih najdražih radova.</p>
-            <span class="go">Gledaj na Vimeu ↗</span>
           </a>
+          <a class="go" href="https://vimeo.com/772573722" target="_blank" rel="noopener">Gledaj na Vimeu ↗</a>
         </li>
         <li data-cat="spot">
           <a class="card" href="https://vimeo.com/775574514" target="_blank" rel="noopener">
@@ -356,8 +402,8 @@
               <p class="title">Napadamo titulu</p>
             </div>
             <p class="desc">Jedan kadar snimljen u sumrak, u kome se vide samo moja silueta i pokreti, uz žuti lyrics koji prati tekst. Video prati energiju pesme.</p>
-            <span class="go">Gledaj na Vimeu ↗</span>
           </a>
+          <a class="go" href="https://vimeo.com/775574514" target="_blank" rel="noopener">Gledaj na Vimeu ↗</a>
         </li>
         <li data-cat="spot">
           <a class="card" href="https://vimeo.com/778543371" target="_blank" rel="noopener">
@@ -370,8 +416,8 @@
               <p class="title">Ril rep</p>
             </div>
             <p class="desc">Pozadina starog televizora, a u njegovom ekranu se pojavljuje tekst uz određene stikere.</p>
-            <span class="go">Gledaj na Vimeu ↗</span>
           </a>
+          <a class="go" href="https://vimeo.com/778543371" target="_blank" rel="noopener">Gledaj na Vimeu ↗</a>
         </li>
         <li data-cat="spot" data-featured>
           <a class="card" href="https://vimeo.com/772544341" target="_blank" rel="noopener">
@@ -384,8 +430,8 @@
               <p class="title">Volim</p>
             </div>
             <p class="desc">Jedan glavni kadar i sporedne scene sa interneta dočaravaju atmosferu pesme.</p>
-            <span class="go">Gledaj na Vimeu ↗</span>
           </a>
+          <a class="go" href="https://vimeo.com/772544341" target="_blank" rel="noopener">Gledaj na Vimeu ↗</a>
         </li>
         <li data-cat="spot">
           <a class="card" href="https://vimeo.com/775575530" target="_blank" rel="noopener">
@@ -398,8 +444,8 @@
               <p class="title">Severojug</p>
             </div>
             <p class="desc">Visual sastavljen od snimaka sa interneta koji zajedno pričaju jednu priču. Ovakav format je jedno vreme bio aktuelan na domaćoj rep sceni.</p>
-            <span class="go">Gledaj na Vimeu ↗</span>
           </a>
+          <a class="go" href="https://vimeo.com/775575530" target="_blank" rel="noopener">Gledaj na Vimeu ↗</a>
         </li>
         <li data-cat="spot">
           <a class="card" href="https://vimeo.com/775871799" target="_blank" rel="noopener">
@@ -412,8 +458,8 @@
               <p class="title">Žurim</p>
             </div>
             <p class="desc">Još jedan visual u kome brzina smene kadrova prati ritam i dešavanja u pesmi, pa slika i zvuk čine usklađenu celinu.</p>
-            <span class="go">Gledaj na Vimeu ↗</span>
           </a>
+          <a class="go" href="https://vimeo.com/775871799" target="_blank" rel="noopener">Gledaj na Vimeu ↗</a>
         </li>
         <li data-cat="spot">
           <a class="card" href="https://vimeo.com/775923931" target="_blank" rel="noopener">
@@ -426,11 +472,11 @@
               <p class="title">Hajduk</p>
             </div>
             <p class="desc">Montaža spota na osnovu postojećih kadrova.</p>
-            <span class="go">Gledaj na Vimeu ↗</span>
           </a>
+          <a class="go" href="https://vimeo.com/775923931" target="_blank" rel="noopener">Gledaj na Vimeu ↗</a>
         </li>
         <li data-cat="drustvene" data-featured>
-          <a class="card" href="https://vimeo.com/1198787566" target="_blank" rel="noopener">
+          <a class="card" data-format="vertical" href="https://vimeo.com/1198787566" target="_blank" rel="noopener">
             <div class="tile">
               <img src="img/dexter.jpg" alt="Kadar iz videa Dexter Morning Routine" width="960" height="540" loading="lazy">
               <span class="tag">Društvene mreže</span><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 0.5v13l12-6.5z" fill="currentColor"/></svg></span>
@@ -440,11 +486,11 @@
               <p class="title">Dexter Morning Routine</p>
             </div>
             <p class="desc">Jutarnja rutina, priprema doručka i spremanje za trčanje, snimljena po uzoru na uvodnu špicu jedne od mojih omiljenih serija.</p>
-            <span class="go">Gledaj na Vimeu ↗</span>
           </a>
+          <a class="go" href="https://vimeo.com/1198787566" target="_blank" rel="noopener">Gledaj na Vimeu ↗</a>
         </li>
         <li data-cat="drustvene">
-          <a class="card" href="https://vimeo.com/1198790052" target="_blank" rel="noopener">
+          <a class="card" data-format="vertical" href="https://vimeo.com/1198790052" target="_blank" rel="noopener">
             <div class="tile">
               <img src="img/asics.jpg" alt="Kadar iz videa ASICS Frontrunner Ambassador Application" width="960" height="540" loading="lazy">
               <span class="tag">Društvene mreže</span><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 0.5v13l12-6.5z" fill="currentColor"/></svg></span>
@@ -454,8 +500,8 @@
               <p class="title">ASICS Frontrunner Ambassador Application</p>
             </div>
             <p class="desc">Trideset sekundi u kojima sam sažeo svoje misli i proces treniranja, uz snimke i slike sa trka.</p>
-            <span class="go">Gledaj na Vimeu ↗</span>
           </a>
+          <a class="go" href="https://vimeo.com/1198790052" target="_blank" rel="noopener">Gledaj na Vimeu ↗</a>
         </li>
       </ul>
       <div class="gfx" id="grafika">
@@ -463,10 +509,10 @@
         <h3 class="gfx-title">Usput.rs, logo i vizuelni identitet</h3>
         <p class="gfx-lead">Logo, ikona i primeri primene na telefonu i vizit karti. Projekat nije zaživeo, ali dobro pokazuje kako pristupam dizajnu identiteta.</p>
         <ul class="shots">
-        <li><button type="button" class="shot" data-src="img/usput-ikona.jpg" data-alt="Ikona za Usput.rs: figura koja vuče kofer"><img src="img/usput-ikona.jpg" alt="Ikona za Usput.rs: figura koja vuče kofer" width="900" height="900" loading="lazy"></button></li>
-        <li><button type="button" class="shot" data-src="img/usput-logo.jpg" data-alt="Logo Usput.rs sa ikonom i oznakom .rs"><img src="img/usput-logo.jpg" alt="Logo Usput.rs sa ikonom i oznakom .rs" width="900" height="900" loading="lazy"></button></li>
-        <li><button type="button" class="shot" data-src="img/usput-mobilna.jpg" data-alt="Ikona Usput.rs na ekranu telefona"><img src="img/usput-mobilna.jpg" alt="Ikona Usput.rs na ekranu telefona" width="900" height="900" loading="lazy"></button></li>
-        <li><button type="button" class="shot" data-src="img/usput-vizit-karta.jpg" data-alt="Vizit karta sa logom Usput.rs"><img src="img/usput-vizit-karta.jpg" alt="Vizit karta sa logom Usput.rs" width="900" height="900" loading="lazy"></button></li>
+        <li><button type="button" class="shot" data-src="img/usput-ikona.jpg" data-alt="Ikona za Usput.rs: figura koja vuče kofer"><img src="img/usput-ikona.jpg" width="614" height="614" alt="Ikona za Usput.rs: figura koja vuče kofer" loading="lazy"></button></li>
+        <li><button type="button" class="shot" data-src="img/usput-logo.jpg" data-alt="Logo Usput.rs sa ikonom i oznakom .rs"><img src="img/usput-logo.jpg" width="1074" height="1074" alt="Logo Usput.rs sa ikonom i oznakom .rs" loading="lazy"></button></li>
+        <li><button type="button" class="shot" data-src="img/usput-mobilna.jpg" data-alt="Ikona Usput.rs na ekranu telefona"><img src="img/usput-mobilna.jpg" width="1200" height="1200" alt="Ikona Usput.rs na ekranu telefona" loading="lazy"></button></li>
+        <li><button type="button" class="shot" data-src="img/usput-vizit-karta.jpg" data-alt="Vizit karta sa logom Usput.rs"><img src="img/usput-vizit-karta.jpg" width="1400" height="1400" alt="Vizit karta sa logom Usput.rs" loading="lazy"></button></li>
         </ul>
       </div>
     </section>
@@ -476,8 +522,22 @@
   <footer><span>© 2026 Luka Stupar · Beograd</span></footer>
 </div>
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Uvećana slika" hidden>
-  <button type="button" class="lb-close" aria-label="Zatvori">✕</button>
+  <span class="lb-count" id="lb-count" aria-live="polite"></span>
+  <button type="button" class="lb-btn lb-close" aria-label="Zatvori">✕</button>
+  <button type="button" class="lb-btn lb-prev" aria-label="Prethodna slika"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11.5 3L5.5 9l6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
   <img alt="">
+  <button type="button" class="lb-btn lb-next" aria-label="Sledeća slika"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6.5 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  <p class="lb-hint">Prevuci levo ili desno</p>
+</div>
+<div class="player" id="player" role="dialog" aria-modal="true" aria-label="Video plejer" hidden>
+  <button type="button" class="lb-btn lb-close pl-close" aria-label="Zatvori video">✕</button>
+  <div class="pl-box">
+    <div class="pl-frame" id="pl-frame"></div>
+    <div class="pl-meta">
+      <p class="pl-title" id="pl-title"></p>
+      <a class="pl-ext" id="pl-ext" href="#" target="_blank" rel="noopener">Otvori na Vimeu ↗</a>
+    </div>
+  </div>
 </div>
 <a class="totop" id="totop" href="#vrh" aria-label="Na vrh stranice" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3 7.5L8 2.5l5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
 
@@ -496,8 +556,7 @@
         feat.appendChild(c);
       }
     });
-    document.getElementById('all-link').textContent = 'Svi radovi (' + items.length + ') →';
-
+    
     // filteri (Grafika je poseban odeljak ispod video radova)
     var buttons = document.querySelectorAll('.filters button');
     buttons.forEach(function (btn) {
@@ -513,25 +572,118 @@
       });
     });
 
-    // uvećavanje slika iz galerije
+    // uvećavanje slika iz galerije, sa strelicama i prevlačenjem
     var lb = document.getElementById('lightbox');
     var lbImg = lb.querySelector('img');
+    var lbCount = document.getElementById('lb-count');
+    var shots = Array.prototype.slice.call(document.querySelectorAll('.shot'));
+    var lbIndex = 0;
+    var lbOpener = null;
+
+    function showShot(i, dir) {
+      lbIndex = (i + shots.length) % shots.length;
+      var b = shots[lbIndex];
+      lbImg.className = dir > 0 ? 'from-right' : (dir < 0 ? 'from-left' : '');
+      lbImg.src = b.getAttribute('data-src');
+      lbImg.alt = b.getAttribute('data-alt') || '';
+      lbImg.style.removeProperty('--nw');
+      lbCount.textContent = (lbIndex + 1) + ' / ' + shots.length;
+      // učitaj susedne slike unapred
+      [1, -1].forEach(function (d) {
+        var n = new Image();
+        n.src = shots[(lbIndex + d + shots.length) % shots.length].getAttribute('data-src');
+      });
+    }
+    // slika se nikad ne uvećava preko svoje prirodne veličine, da ostane oštra
+    lbImg.addEventListener('load', function () { lbImg.style.setProperty('--nw', lbImg.naturalWidth + 'px'); });
+    function openLb(i, opener) {
+      lbOpener = opener;
+      showShot(i, 0);
+      lb.hidden = false;
+      document.documentElement.style.overflow = 'hidden';
+      lb.querySelector('.lb-close').focus();
+    }
     function closeLb() {
       lb.hidden = true;
       lbImg.removeAttribute('src');
       document.documentElement.style.overflow = '';
+      if (lbOpener) { try { lbOpener.focus(); } catch (e) {} }
     }
-    Array.prototype.forEach.call(document.querySelectorAll('.shot'), function (b) {
-      b.addEventListener('click', function () {
-        lbImg.src = b.getAttribute('data-src');
-        lbImg.alt = b.getAttribute('data-alt') || '';
-        lb.hidden = false;
-        document.documentElement.style.overflow = 'hidden';
-      });
+    shots.forEach(function (b, i) {
+      b.addEventListener('click', function () { openLb(i, b); });
     });
-    lb.addEventListener('click', closeLb);
+    lb.querySelector('.lb-close').addEventListener('click', closeLb);
+    lb.querySelector('.lb-prev').addEventListener('click', function (e) { e.stopPropagation(); showShot(lbIndex - 1, -1); });
+    lb.querySelector('.lb-next').addEventListener('click', function (e) { e.stopPropagation(); showShot(lbIndex + 1, 1); });
+    // klik na pozadinu zatvara, klik na samu sliku ne
+    lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !lb.hidden) closeLb();
+      if (lb.hidden) return;
+      if (e.key === 'Escape') closeLb();
+      else if (e.key === 'ArrowLeft') showShot(lbIndex - 1, -1);
+      else if (e.key === 'ArrowRight') showShot(lbIndex + 1, 1);
+    });
+    // prevlačenje prstom
+    var tx = null, ty = null;
+    lb.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) { tx = null; return; }
+      tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+    }, { passive: true });
+    lb.addEventListener('touchend', function (e) {
+      if (tx === null) return;
+      var t = e.changedTouches[0];
+      var dx = t.clientX - tx, dy = t.clientY - ty;
+      tx = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        if (dx < 0) showShot(lbIndex + 1, 1); else showShot(lbIndex - 1, -1);
+      }
+    }, { passive: true });
+
+    // video plejer u skočnom prozoru (Vimeo)
+    var pl = document.getElementById('player');
+    var plFrame = document.getElementById('pl-frame');
+    var plTitle = document.getElementById('pl-title');
+    var plExt = document.getElementById('pl-ext');
+    var plOpener = null;
+    function closePlayer() {
+      pl.hidden = true;
+      plFrame.innerHTML = '';          // uklanjanje iframe-a zaustavlja video
+      document.documentElement.style.overflow = '';
+      if (plOpener) { try { plOpener.focus(); } catch (e) {} }
+    }
+    function openPlayer(card) {
+      var m = /vimeo\.com\/(\d+)/.exec(card.getAttribute('href') || '');
+      if (!m) return false;
+      var ifr = document.createElement('iframe');
+      ifr.src = 'https://player.vimeo.com/video/' + m[1] + '?autoplay=1&title=0&byline=0&portrait=0&dnt=1';
+      ifr.allow = 'autoplay; fullscreen; picture-in-picture';
+      ifr.setAttribute('allowfullscreen', '');
+      ifr.title = card.querySelector('.title') ? card.querySelector('.title').textContent : 'Video';
+      plFrame.innerHTML = '';
+      plFrame.appendChild(ifr);
+      var artist = card.querySelector('.artist');
+      plTitle.innerHTML = '';
+      if (artist) { var s = document.createElement('small'); s.textContent = artist.textContent; plTitle.appendChild(s); }
+      plTitle.appendChild(document.createTextNode(ifr.title));
+      plExt.href = card.getAttribute('href');
+      pl.classList.toggle('vertical', card.getAttribute('data-format') === 'vertical');
+      plOpener = card;
+      pl.hidden = false;
+      document.documentElement.style.overflow = 'hidden';
+      pl.querySelector('.pl-close').focus();
+      return true;
+    }
+    document.addEventListener('click', function (e) {
+      var card = e.target.closest ? e.target.closest('a.card') : null;
+      if (!card) return;
+      // ctrl/cmd/shift klik i srednji taster otvaraju Vimeo kao i do sada
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (openPlayer(card)) e.preventDefault();
+    });
+    pl.querySelector('.pl-close').addEventListener('click', closePlayer);
+    pl.addEventListener('click', function (e) { if (e.target === pl || e.target.classList.contains('pl-box')) closePlayer(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !pl.hidden) closePlayer();
     });
 
     var home = document.getElementById('view-home');
