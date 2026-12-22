@@ -137,7 +137,8 @@
     display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 36px 24px;
   }
   .grid > li { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
-  .card { display: flex; flex-direction: column; gap: 14px; text-decoration: none; flex: 1; }
+  .card { display: block; text-decoration: none; }
+  .grid > li > div, .grid > li > p { user-select: text; -webkit-user-select: text; cursor: text; }
   .tile {
     aspect-ratio: 16 / 9; max-width: 100%;
     position: relative; overflow: hidden;
@@ -377,129 +378,129 @@
 
       <ul class="grid" id="grid">
         <li data-cat="spot" data-featured>
-          <a class="card" href="https://vimeo.com/772573722" target="_blank" rel="noopener">
+          <a class="card" href="https://vimeo.com/772573722" target="_blank" rel="noopener" aria-label="Pusti video: Rep sa periferije">
             <div class="tile">
               <img src="img/rep-sa-periferije.jpg" alt="Kadar iz videa Rep sa periferije" width="960" height="540" loading="lazy">
               <span class="tag">Visual</span><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 0.5v13l12-6.5z" fill="currentColor"/></svg></span>
             </div>
+          </a>
             <div>
               <p class="artist">Švaba</p>
               <p class="title">Rep sa periferije</p>
             </div>
             <p class="desc">Moj prvi pravi visual i mesto odakle je sve počelo. Jedan od mojih najdražih radova.</p>
-          </a>
           <a class="go" href="https://vimeo.com/772573722" target="_blank" rel="noopener">Gledaj na Vimeu ↗</a>
         </li>
         <li data-cat="spot">
-          <a class="card" href="https://vimeo.com/775574514" target="_blank" rel="noopener">
+          <a class="card" href="https://vimeo.com/775574514" target="_blank" rel="noopener" aria-label="Pusti video: Napadamo titulu">
             <div class="tile">
               <img src="img/napadamo-titulu.jpg" alt="Kadar iz videa Napadamo titulu" width="960" height="540" loading="lazy">
               <span class="tag">Spot</span><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 0.5v13l12-6.5z" fill="currentColor"/></svg></span>
             </div>
+          </a>
             <div>
               <p class="artist">Stupi</p>
               <p class="title">Napadamo titulu</p>
             </div>
             <p class="desc">Jedan kadar snimljen u sumrak, u kome se vide samo moja silueta i pokreti, uz žuti lyrics koji prati tekst. Video prati energiju pesme.</p>
-          </a>
           <a class="go" href="https://vimeo.com/775574514" target="_blank" rel="noopener">Gledaj na Vimeu ↗</a>
         </li>
         <li data-cat="spot">
-          <a class="card" href="https://vimeo.com/778543371" target="_blank" rel="noopener">
+          <a class="card" href="https://vimeo.com/778543371" target="_blank" rel="noopener" aria-label="Pusti video: Ril rep">
             <div class="tile">
               <img src="img/ril-rep.jpg" alt="Kadar iz videa Ril rep" width="960" height="540" loading="lazy">
               <span class="tag">Lyrics video</span><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 0.5v13l12-6.5z" fill="currentColor"/></svg></span>
             </div>
+          </a>
             <div>
               <p class="artist">Puza</p>
               <p class="title">Ril rep</p>
             </div>
             <p class="desc">Pozadina starog televizora, a u njegovom ekranu se pojavljuje tekst uz određene stikere.</p>
-          </a>
           <a class="go" href="https://vimeo.com/778543371" target="_blank" rel="noopener">Gledaj na Vimeu ↗</a>
         </li>
         <li data-cat="spot" data-featured>
-          <a class="card" href="https://vimeo.com/772544341" target="_blank" rel="noopener">
+          <a class="card" href="https://vimeo.com/772544341" target="_blank" rel="noopener" aria-label="Pusti video: Volim">
             <div class="tile">
               <img src="img/volim.jpg" alt="Kadar iz videa Volim" width="960" height="540" loading="lazy">
               <span class="tag">Spot</span><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 0.5v13l12-6.5z" fill="currentColor"/></svg></span>
             </div>
+          </a>
             <div>
               <p class="artist">Stupi</p>
               <p class="title">Volim</p>
             </div>
             <p class="desc">Jedan glavni kadar i sporedne scene sa interneta dočaravaju atmosferu pesme.</p>
-          </a>
           <a class="go" href="https://vimeo.com/772544341" target="_blank" rel="noopener">Gledaj na Vimeu ↗</a>
         </li>
         <li data-cat="spot">
-          <a class="card" href="https://vimeo.com/775575530" target="_blank" rel="noopener">
+          <a class="card" href="https://vimeo.com/775575530" target="_blank" rel="noopener" aria-label="Pusti video: Severojug">
             <div class="tile">
               <img src="img/severojug.jpg" alt="Kadar iz videa Severojug" width="960" height="540" loading="lazy">
               <span class="tag">Visual</span><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 0.5v13l12-6.5z" fill="currentColor"/></svg></span>
             </div>
+          </a>
             <div>
               <p class="artist">Bulzi x Volk</p>
               <p class="title">Severojug</p>
             </div>
             <p class="desc">Visual sastavljen od snimaka sa interneta koji zajedno pričaju jednu priču. Ovakav format je jedno vreme bio aktuelan na domaćoj rep sceni.</p>
-          </a>
           <a class="go" href="https://vimeo.com/775575530" target="_blank" rel="noopener">Gledaj na Vimeu ↗</a>
         </li>
         <li data-cat="spot">
-          <a class="card" href="https://vimeo.com/775871799" target="_blank" rel="noopener">
+          <a class="card" href="https://vimeo.com/775871799" target="_blank" rel="noopener" aria-label="Pusti video: Žurim">
             <div class="tile">
               <img src="img/zurim.jpg" alt="Kadar iz videa Žurim" width="960" height="540" loading="lazy">
               <span class="tag">Visual</span><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 0.5v13l12-6.5z" fill="currentColor"/></svg></span>
             </div>
+          </a>
             <div>
               <p class="artist">Volk x Kmica Tica</p>
               <p class="title">Žurim</p>
             </div>
             <p class="desc">Još jedan visual u kome brzina smene kadrova prati ritam i dešavanja u pesmi, pa slika i zvuk čine usklađenu celinu.</p>
-          </a>
           <a class="go" href="https://vimeo.com/775871799" target="_blank" rel="noopener">Gledaj na Vimeu ↗</a>
         </li>
         <li data-cat="spot">
-          <a class="card" href="https://vimeo.com/775923931" target="_blank" rel="noopener">
+          <a class="card" href="https://vimeo.com/775923931" target="_blank" rel="noopener" aria-label="Pusti video: Hajduk">
             <div class="tile">
               <img src="img/hajduk.jpg" alt="Kadar iz videa Hajduk" width="960" height="540" loading="lazy">
               <span class="tag">Spot</span><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 0.5v13l12-6.5z" fill="currentColor"/></svg></span>
             </div>
+          </a>
             <div>
               <p class="artist">Smiks</p>
               <p class="title">Hajduk</p>
             </div>
             <p class="desc">Montaža spota na osnovu postojećih kadrova.</p>
-          </a>
           <a class="go" href="https://vimeo.com/775923931" target="_blank" rel="noopener">Gledaj na Vimeu ↗</a>
         </li>
         <li data-cat="drustvene" data-featured>
-          <a class="card" data-format="vertical" href="https://vimeo.com/1198787566" target="_blank" rel="noopener">
+          <a class="card" data-format="vertical" href="https://vimeo.com/1198787566" target="_blank" rel="noopener" aria-label="Pusti video: Dexter Morning Routine">
             <div class="tile">
               <img src="img/dexter.jpg" alt="Kadar iz videa Dexter Morning Routine" width="960" height="540" loading="lazy">
               <span class="tag">Društvene mreže</span><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 0.5v13l12-6.5z" fill="currentColor"/></svg></span>
             </div>
+          </a>
             <div>
               <p class="artist">Luka Stupar</p>
               <p class="title">Dexter Morning Routine</p>
             </div>
             <p class="desc">Jutarnja rutina, priprema doručka i spremanje za trčanje, snimljena po uzoru na uvodnu špicu jedne od mojih omiljenih serija.</p>
-          </a>
           <a class="go" href="https://vimeo.com/1198787566" target="_blank" rel="noopener">Gledaj na Vimeu ↗</a>
         </li>
         <li data-cat="drustvene">
-          <a class="card" data-format="vertical" href="https://vimeo.com/1198790052" target="_blank" rel="noopener">
+          <a class="card" data-format="vertical" href="https://vimeo.com/1198790052" target="_blank" rel="noopener" aria-label="Pusti video: ASICS Frontrunner Ambassador Application">
             <div class="tile">
               <img src="img/asics.jpg" alt="Kadar iz videa ASICS Frontrunner Ambassador Application" width="960" height="540" loading="lazy">
               <span class="tag">Društvene mreže</span><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 0.5v13l12-6.5z" fill="currentColor"/></svg></span>
             </div>
+          </a>
             <div>
               <p class="artist">Luka Stupar</p>
               <p class="title">ASICS Frontrunner Ambassador Application</p>
             </div>
             <p class="desc">Trideset sekundi u kojima sam sažeo svoje misli i proces treniranja, uz snimke i slike sa trka.</p>
-          </a>
           <a class="go" href="https://vimeo.com/1198790052" target="_blank" rel="noopener">Gledaj na Vimeu ↗</a>
         </li>
       </ul>
@@ -681,10 +682,12 @@
       ifr.src = 'https://player.vimeo.com/video/' + m[1] + '?autoplay=1&title=0&byline=0&portrait=0&dnt=1';
       ifr.allow = 'autoplay; fullscreen; picture-in-picture';
       ifr.setAttribute('allowfullscreen', '');
-      ifr.title = card.querySelector('.title') ? card.querySelector('.title').textContent : 'Video';
+      var li = card.closest('li');
+      var titleEl = li ? li.querySelector('.title') : null;
+      ifr.title = titleEl ? titleEl.textContent : 'Video';
       plFrame.innerHTML = '';
       plFrame.appendChild(ifr);
-      var artist = card.querySelector('.artist');
+      var artist = li ? li.querySelector('.artist') : null;
       plTitle.innerHTML = '';
       if (artist) { var s = document.createElement('small'); s.textContent = artist.textContent; plTitle.appendChild(s); }
       plTitle.appendChild(document.createTextNode(ifr.title));
